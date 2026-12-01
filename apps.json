@@ -3,7 +3,7 @@
     {
       "uuid": "13a10429-2939-457a-a284-c996cfc519c5",
       "name": "Atari 800XL Emulator",
-      "description": "Atari 800XL emulator: the RP2040 runs the Atari 8-bit computer, the Atari ST shows the picture, plays the sound on its YM2149 and supplies keyboard and joystick. OS and BASIC ROMs from the SD card.",
+      "description": "Atari 800XL emulator: the RP2040 runs the Atari 8-bit computer, the Atari ST shows the picture, plays the sound on its YM2149 and supplies keyboard and joystick. OS and BASIC ROMs from the SD card. <a target='_blank' href='https://github.com/volkerm25/sidecart_800xl_emu#what-you-need'>Learn more</a>",
       "image": "https://raw.githubusercontent.com/volkerm25/sidecart_800xl_emu/main/icon.png",
       "tags": [
         "Emulator",
@@ -15,10 +15,16 @@
         "MegaST",
         "MegaSTE"
       ],
-      "binary": "https://github.com/volkerm25/sidecart_800xl_emu/releases/download/v0.1.0/13a10429-2939-457a-a284-c996cfc519c5-v0.1.0.uf2",
-      "md5": "b9db7ef37ad09db005711d1119e78824",
-      "version": "v0.1.0",
-      "previous_versions": []
+      "binary": "https://github.com/volkerm25/sidecart_800xl_emu/releases/download/v0.1.1/13a10429-2939-457a-a284-c996cfc519c5-v0.1.1.uf2",
+      "md5": "f86526af6c5d11b1b377a324c1789ec5",
+      "version": "v0.1.1",
+      "previous_versions": [
+        {
+          "version": "v0.1.0",
+          "binary": "https://github.com/volkerm25/sidecart_800xl_emu/releases/download/v0.1.0/13a10429-2939-457a-a284-c996cfc519c5-v0.1.0.uf2",
+          "md5": "b9db7ef37ad09db005711d1119e78824"
+        }
+      ]
     },
     {
       "uuid": "a801bcb1-6755-44f4-8d6d-922b7699976f",
