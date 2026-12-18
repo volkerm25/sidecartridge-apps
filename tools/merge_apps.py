@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Merge the apps.json of each microfirmware's latest release into one.
 
-  merge_apps.py <output>
+  merge_apps.py <stable output> [<test output>]
 
 Each URL in SOURCES is an apps.json that a release workflow publishes. The
-output holds every app of them, sorted by name. A source that cannot be
+stable output (the store's stable channel) holds every app of SOURCES, the
+test output (its Testing channel) those and the apps of TEST_SOURCES, the
+ones still being tested; each sorted by name. A source that cannot be
 fetched, two apps with one UUID or an app without the store's required
-fields stops the script before the output is written, so a failed run
+fields stops the script before any output is written, so a failed run
 never replaces a good catalogue with a partial one.
 """
 
@@ -19,6 +21,11 @@ SOURCES = [
     "https://github.com/volkerm25/sidecart_800xl_emu/releases/latest/download/apps.json",
 ]
 
+# Only in the Testing channel.
+TEST_SOURCES = [
+    "https://github.com/volkerm25/sidecart_cpc_emu/releases/latest/download/apps.json",
+]
+
 REQUIRED = ("uuid", "name", "description", "image", "tags", "devices",
             "binary", "md5", "version")
 
@@ -29,12 +36,8 @@ def fetch(url):
         return json.load(response)
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    apps = []
-    seen = {}
-    for url in SOURCES:
+def collect(urls, apps, seen):
+    for url in urls:
         for app in fetch(url).get("apps", []):
             missing = [k for k in REQUIRED if k not in app]
             if missing:
@@ -44,14 +47,31 @@ def main():
                                                        seen[app["uuid"]]))
             seen[app["uuid"]] = url
             apps.append(app)
-    if not apps:
-        sys.exit("no apps")
-    apps.sort(key=lambda a: a["name"].lower())
-    with open(sys.argv[1], "w") as f:
+
+
+def write(path, apps):
+    apps = sorted(apps, key=lambda a: a["name"].lower())
+    with open(path, "w") as f:
         json.dump({"apps": apps}, f, indent=2)
         f.write("\n")
     for app in apps:
-        print("%s %s" % (app["name"], app["version"]))
+        print("%s: %s %s" % (path, app["name"], app["version"]))
+
+
+def main():
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    seen = {}
+    stable = []
+    collect(SOURCES, stable, seen)
+    if not stable:
+        sys.exit("no apps")
+    testing = list(stable)
+    if len(sys.argv) == 3:
+        collect(TEST_SOURCES, testing, seen)
+    write(sys.argv[1], stable)
+    if len(sys.argv) == 3:
+        write(sys.argv[2], testing)
 
 
 if __name__ == "__main__":

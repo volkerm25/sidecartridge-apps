@@ -6,14 +6,22 @@ The catalogue of STarious' microfirmware apps for the
 
     https://raw.githubusercontent.com/volkerm25/sidecartridge-apps/main/apps.json
 
+and, for the store's Testing channel, the same apps and those still being
+tested:
+
+    https://raw.githubusercontent.com/volkerm25/sidecartridge-apps/main/apps-test.json
+
 | App | Source |
 |---|---|
 | C64 Emulator | <https://github.com/volkerm25/sidecart_c64_emu> |
 | Atari 800XL Emulator | <https://github.com/volkerm25/sidecart_800xl_emu> |
+| Amstrad CPC Emulator (Testing only) | <https://github.com/volkerm25/sidecart_cpc_emu> |
 
-`apps.json` is generated: each app's release workflow publishes its own
-`apps.json` with the release, and `tools/merge_apps.py` joins the latest
-ones. The workflow `Update apps.json` runs it daily and commits the result
+`apps.json` and `apps-test.json` are generated: each app's release
+workflow publishes its own `apps.json` with the release, and
+`tools/merge_apps.py` joins the latest ones. The workflow `Update apps.json` runs it daily and commits the result
 when it changed; after a release, run it by hand (Actions > Update apps.json
 > Run workflow) to list the new version at once. To add an app, add its
-release URL to `SOURCES` in `tools/merge_apps.py`.
+release URL to `SOURCES` in `tools/merge_apps.py`, or to `TEST_SOURCES` for
+the Testing channel only; moving it from one to the other makes it
+stable.
