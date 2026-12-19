@@ -15,10 +15,16 @@
         "MegaST",
         "MegaSTE"
       ],
-      "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.1.0/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.1.0.uf2",
-      "md5": "a7deaa2b27300473b97d02219b246746",
-      "version": "v0.1.0",
-      "previous_versions": []
+      "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.3.0/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.3.0.uf2",
+      "md5": "8e54bbd501d250a50ddb25842c1e4ebc",
+      "version": "v0.3.0",
+      "previous_versions": [
+        {
+          "version": "v0.1.0",
+          "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.1.0/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.1.0.uf2",
+          "md5": "a7deaa2b27300473b97d02219b246746"
+        }
+      ]
     },
     {
       "uuid": "13a10429-2939-457a-a284-c996cfc519c5",
