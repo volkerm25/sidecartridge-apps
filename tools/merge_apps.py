@@ -24,6 +24,7 @@ SOURCES = [
 # Only in the Testing channel.
 TEST_SOURCES = [
     "https://github.com/volkerm25/sidecart_cpc_emu/releases/latest/download/apps.json",
+    "https://github.com/volkerm25/sidecart_apple2_emu/releases/latest/download/apps.json",
 ]
 
 REQUIRED = ("uuid", "name", "description", "image", "tags", "devices",
