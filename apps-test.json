@@ -3,7 +3,7 @@
     {
       "uuid": "fb38ddf9-d35d-423e-9384-b6d7be6daf43",
       "name": "Amstrad CPC Emulator",
-      "description": "Amstrad CPC 664 emulator: the RP2040 runs the CPC, the Atari ST shows the picture, plays the sound on its YM2149 and supplies keyboard and joystick. DSK disc images and the CPC ROMs from the SD card. <a target='_blank' href='https://github.com/volkerm25/sidecart_cpc_emu#what-you-need'>Learn more</a>",
+      "description": "Amstrad CPC 6128 and 664 emulator: the RP2040 runs the CPC, the Atari ST shows the picture, plays the sound on its YM2149 and supplies keyboard and joystick. DSK disc images and the CPC ROMs from the SD card. <a target='_blank' href='https://github.com/volkerm25/sidecart_cpc_emu#what-you-need'>Learn more</a>",
       "image": "https://raw.githubusercontent.com/volkerm25/sidecart_cpc_emu/main/icon.png",
       "tags": [
         "Emulator",
@@ -15,10 +15,15 @@
         "MegaST",
         "MegaSTE"
       ],
-      "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.3.2/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.3.2.uf2",
-      "md5": "96cee8a391b3d4753399dad2ccdd62e3",
-      "version": "v0.3.2",
+      "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.4.0/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.4.0.uf2",
+      "md5": "994c1dfc524ea0563b1366306f203487",
+      "version": "v0.4.0",
       "previous_versions": [
+        {
+          "version": "v0.3.2",
+          "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.3.2/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.3.2.uf2",
+          "md5": "96cee8a391b3d4753399dad2ccdd62e3"
+        },
         {
           "version": "v0.3.1",
           "binary": "https://github.com/volkerm25/sidecart_cpc_emu/releases/download/v0.3.1/fb38ddf9-d35d-423e-9384-b6d7be6daf43-v0.3.1.uf2",
