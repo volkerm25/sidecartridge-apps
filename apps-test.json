@@ -51,10 +51,16 @@
         "MegaST",
         "MegaSTE"
       ],
-      "binary": "https://github.com/volkerm25/sidecart_apple2_emu/releases/download/v0.1.0/51f75f15-7875-4073-bcd2-e6f0dd78c1c9-v0.1.0.uf2",
-      "md5": "a72bbea0c6dbc34aed7b748fce966886",
-      "version": "v0.1.0",
-      "previous_versions": []
+      "binary": "https://github.com/volkerm25/sidecart_apple2_emu/releases/download/v0.2.0/51f75f15-7875-4073-bcd2-e6f0dd78c1c9-v0.2.0.uf2",
+      "md5": "9780a5b049a6abd282dfd82632fc9850",
+      "version": "v0.2.0",
+      "previous_versions": [
+        {
+          "version": "v0.1.0",
+          "binary": "https://github.com/volkerm25/sidecart_apple2_emu/releases/download/v0.1.0/51f75f15-7875-4073-bcd2-e6f0dd78c1c9-v0.1.0.uf2",
+          "md5": "a72bbea0c6dbc34aed7b748fce966886"
+        }
+      ]
     },
     {
       "uuid": "13a10429-2939-457a-a284-c996cfc519c5",
