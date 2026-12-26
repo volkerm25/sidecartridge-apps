@@ -6,13 +6,17 @@
 Each URL in SOURCES is an apps.json that a release workflow publishes. The
 stable output (the store's stable channel) holds every app of SOURCES, the
 test output (its Testing channel) those and the apps of TEST_SOURCES, the
-ones still being tested; each sorted by name. A source that cannot be
+ones still being tested; each sorted by name. The stable output takes each
+app's latest release; the test output its newest release, pre-releases
+included, so a version published as a pre-release is tested before it
+becomes the latest release and stable. A source that cannot be
 fetched, two apps with one UUID or an app without the store's required
 fields stops the script before any output is written, so a failed run
 never replaces a good catalogue with a partial one.
 """
 
 import json
+import os
 import sys
 import urllib.request
 
@@ -31,10 +35,32 @@ REQUIRED = ("uuid", "name", "description", "image", "tags", "devices",
             "binary", "md5", "version")
 
 
-def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "merge-apps"})
+def fetch(url, api=False):
+    headers = {"User-Agent": "merge-apps"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if api and token:
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=30) as response:
         return json.load(response)
+
+
+def newest(url):
+    """The apps.json of the newest release, pre-releases included, of the
+    repository whose releases/latest/download/apps.json url is."""
+    parts = url.split("/")
+    if parts[2] != "github.com" or parts[5:] != ["releases", "latest",
+                                                 "download", "apps.json"]:
+        return url
+    releases = fetch("https://api.github.com/repos/%s/%s/releases?per_page=10"
+                     % (parts[3], parts[4]), api=True)
+    for release in releases:  # newest first
+        if release.get("draft"):
+            continue
+        for asset in release.get("assets", []):
+            if asset["name"] == "apps.json":
+                return asset["browser_download_url"]
+    return url
 
 
 def collect(urls, apps, seen):
@@ -62,14 +88,13 @@ def write(path, apps):
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    seen = {}
     stable = []
-    collect(SOURCES, stable, seen)
+    collect(SOURCES, stable, {})
     if not stable:
         sys.exit("no apps")
-    testing = list(stable)
+    testing = []
     if len(sys.argv) == 3:
-        collect(TEST_SOURCES, testing, seen)
+        collect([newest(url) for url in SOURCES + TEST_SOURCES], testing, {})
     write(sys.argv[1], stable)
     if len(sys.argv) == 3:
         write(sys.argv[2], testing)

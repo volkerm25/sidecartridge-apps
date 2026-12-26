@@ -19,7 +19,11 @@ tested:
 
 `apps.json` and `apps-test.json` are generated: each app's release
 workflow publishes its own `apps.json` with the release, and
-`tools/merge_apps.py` joins the latest ones. The workflow `Update apps.json` runs it daily and commits the result
+`tools/merge_apps.py` joins them: for `apps.json` each app's latest
+release, for `apps-test.json` its newest release, pre-releases included. A
+version published as a pre-release on GitHub is thus in the Testing channel
+only; clearing its pre-release mark makes it the latest release and puts it
+into `apps.json` at the next run. The workflow `Update apps.json` runs it daily and commits the result
 when it changed; after a release, run it by hand (Actions > Update apps.json
 > Run workflow) to list the new version at once. To add an app, add its
 release URL to `SOURCES` in `tools/merge_apps.py`, or to `TEST_SOURCES` for
