@@ -15,7 +15,7 @@ tested:
 |---|---|
 | C64 Emulator | <https://github.com/volkerm25/sidecart_c64_emu> |
 | Atari 800XL Emulator | <https://github.com/volkerm25/sidecart_800xl_emu> |
-| Amstrad CPC Emulator (Testing only) | <https://github.com/volkerm25/sidecart_cpc_emu> |
+| Amstrad CPC Emulator | <https://github.com/volkerm25/sidecart_cpc_emu> |
 
 `apps.json` and `apps-test.json` are generated: each app's release
 workflow publishes its own `apps.json` with the release, and

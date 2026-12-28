@@ -23,11 +23,11 @@ import urllib.request
 SOURCES = [
     "https://github.com/volkerm25/sidecart_c64_emu/releases/latest/download/apps.json",
     "https://github.com/volkerm25/sidecart_800xl_emu/releases/latest/download/apps.json",
+    "https://github.com/volkerm25/sidecart_cpc_emu/releases/latest/download/apps.json",
 ]
 
 # Only in the Testing channel.
 TEST_SOURCES = [
-    "https://github.com/volkerm25/sidecart_cpc_emu/releases/latest/download/apps.json",
     "https://github.com/volkerm25/sidecart_apple2_emu/releases/latest/download/apps.json",
 ]
 
