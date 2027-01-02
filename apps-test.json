@@ -153,10 +153,15 @@
         "MegaST",
         "MegaSTE"
       ],
-      "binary": "https://github.com/volkerm25/sidecart_c64_emu/releases/download/v1.4.1/a801bcb1-6755-44f4-8d6d-922b7699976f-v1.4.1.uf2",
-      "md5": "fbc940674014fe447339419a53a730ed",
-      "version": "v1.4.1",
+      "binary": "https://github.com/volkerm25/sidecart_c64_emu/releases/download/v1.5.0/a801bcb1-6755-44f4-8d6d-922b7699976f-v1.5.0.uf2",
+      "md5": "fa967b2d1f8431a21e9f04bfefec3f75",
+      "version": "v1.5.0",
       "previous_versions": [
+        {
+          "version": "v1.4.1",
+          "binary": "https://github.com/volkerm25/sidecart_c64_emu/releases/download/v1.4.1/a801bcb1-6755-44f4-8d6d-922b7699976f-v1.4.1.uf2",
+          "md5": "fbc940674014fe447339419a53a730ed"
+        },
         {
           "version": "v1.1.0",
           "binary": "https://github.com/volkerm25/sidecart_c64_emu/releases/download/v1.1.0/a801bcb1-6755-44f4-8d6d-922b7699976f-v1.1.0.uf2",
